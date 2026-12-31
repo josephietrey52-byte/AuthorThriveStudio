@@ -1,0 +1,6 @@
+# Original videos (web-sized copies live in assets/videos)
+/*.mp4
+# Private screenshots: client emails, KDP dashboard
+/Screenshot*.png
+# TikTok analytics screenshots
+/photo_2026-12-31_*.jpg

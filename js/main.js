@@ -107,6 +107,36 @@
     if (lastTrigger) lastTrigger.focus();
   });
 
+  /* ---------- Trailer player ---------- */
+  var videoDialog = document.getElementById("video-dialog");
+  var player = videoDialog.querySelector("video");
+  var videoTitle = document.getElementById("video-dialog-title");
+  var videoTrigger = null;
+
+  document.querySelectorAll("[data-video]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var src = btn.getAttribute("data-video");
+      // The card for this video says whether it is wide or tall.
+      var wide = !!document.querySelector('.trailer-wide [data-video="' + src + '"]');
+      videoTrigger = btn;
+      videoTitle.textContent = btn.getAttribute("data-title");
+      videoDialog.classList.toggle("is-wide", wide);
+      videoDialog.classList.toggle("is-tall", !wide);
+      player.src = src;
+      videoDialog.showModal();
+      var playing = player.play();
+      if (playing) playing.catch(function () {}); // controls stay available if autoplay is refused
+    });
+  });
+  videoDialog.querySelector(".dialog-close").addEventListener("click", function () { videoDialog.close(); });
+  videoDialog.addEventListener("click", function (e) { if (e.target === videoDialog) videoDialog.close(); });
+  videoDialog.addEventListener("close", function () {
+    player.pause();
+    player.removeAttribute("src"); // stop downloading
+    player.load();
+    if (videoTrigger) videoTrigger.focus();
+  });
+
   /* ---------- Copy email ---------- */
   var copyBtn = document.querySelector(".copy-email");
   var status = document.querySelector(".sr-status");
